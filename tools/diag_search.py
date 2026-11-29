@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Диагностика страницы поиска рынка: почему парсер находит лишь часть гемов.
+"""Диагностика страницы поиска рынка, часть 2.
 
-Смотрим сырую разметку живой страницы поиска, считаем, сколько товаров узнаёт
-каждый вариант парсера. Отчёт кладём в файл и в сообщение коммита — сообщение
-читается через API даже если что-то пошло не так.
+В HTML только 30 карточек из 65 результатов. Смотрим: (а) работает ли листание
+через start=, (б) что лежит в остальном HTML — там 114 упоминаний «Prismatic:».
 """
 import os
 import re
@@ -20,90 +19,83 @@ def say(s):
 
 
 def fetch(url):
-    p = subprocess.run(["curl", "-sS", "-m", "60", "-H", "User-Agent: " + UA,
+    p = subprocess.run(["curl", "-sSL", "-m", "90", "-H", "User-Agent: " + UA,
                         "-H", "Accept: */*", "-w", "\n%{http_code}", url],
                        capture_output=True)
     body, _, code = p.stdout.decode("utf-8", "replace").rpartition("\n")
-    say("fetch %s -> %s, %d байт, stderr=%r"
-        % (url[:60], code.strip(), len(body), p.stderr.decode()[:200]))
+    say("fetch %s\n   -> %s, %d байт" % (url, code.strip(), len(body)))
     if code.strip() != "200":
         raise RuntimeError("HTTP %s" % code.strip())
     return body
 
 
 try:
-    URL = "https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1"
-    b = fetch(URL)
-    say("len(body) = %d" % len(b))
-    say("")
-    say("--- счётчики маркеров ---")
-    for pat in ['<a href="https://steamcommunity.com/market/listings/570/',
-                'href=\\"https://steamcommunity.com/market/listings/570/',
-                "market/listings/570/",
-                "Prismatic:", "Prismatic%3A", "Quantity for sale", "From $",
-                "market_listing_row_link", "search_result_row", "\\\"Quantity"]:
-        say("%6d  %r" % (b.count(pat), pat))
+    base = "https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1"
+    pages = {}
+    for start in (0, 30, 60):
+        url = base + ("&start=%d" % start if start else "")
+        pages[start] = fetch(url)
 
-    QTY = re.compile(r"Quantity for sale:\s*<span[^>]*>\s*([\d,]+)\s*</span>")
-    PRICE = re.compile(r"From \$([\d,]+(?:\.\d+)?)")
-
-    def report(name, chunks):
-        items = []
-        for c in chunks:
-            mq, mp = QTY.search(c), PRICE.search(c)
-            if not (mq and mp):
-                continue
-            href = c.split('"', 1)[0].replace("\\", "")
-            mt = re.search(r"<span[^>]*>([^<]{2,60})</span>", c)
-            items.append({"name": href, "type": mt.group(1).strip() if mt else "",
-                          "n": mq.group(1), "ask": mp.group(1)})
-        gems = [x for x in items if x["name"].startswith("Prismatic: ")]
-        say("вариант «%s»: товаров %d, самоцветов %d" % (name, len(items), len(gems)))
-        return gems
-
-    cur = re.split(r'<a href="https://steamcommunity\.com/market/listings/570/', b)[1:]
-    g_cur = report("как сейчас: <a href=\"...\"", cur)
-    loose = [b[m.end():] for m in re.finditer(r"market/listings/570/", b)]
-    g_loose = report("любое появление market/listings/570/", loose)
+    for start, b in sorted(pages.items()):
+        say("")
+        say("=== start=%d: len=%d ===" % (start, len(b)))
+        for pat in ['<a href="https://steamcommunity.com/market/listings/570/',
+                    "market/listings/570/", "Quantity for sale", "From $",
+                    "Prismatic%3A", "Prismatic:"]:
+            say("   %6d  %r" % (b.count(pat), pat))
+        names = [unq for unq in
+                 (__import__("urllib.parse", fromlist=["unquote"]).unquote(m)
+                  for m in re.findall(r'market/listings/570/([^"\\]+)', b))
+                 if unq.startswith("Prismatic: ")]
+        say("   самоцветов в ссылках: %d" % len(names))
+        say("   первые 8: %s" % sorted(set(n[11:] for n in names))[:8])
 
     say("")
-    say("--- кого не хватает текущему варианту ---")
-    have = {x["name"][11:] for x in g_cur}
-    allnames = set(re.findall(r"Prismatic:\s*([A-Za-z'’\- ]{2,40})", b.replace('\\"', '"')))
-    say("в разметке по тексту: %d самоцветов" % len(allnames))
-    say("пропущено: %s" % sorted(allnames - have))
+    say("=== чем отличаются страницы ===")
+    s0 = set(re.findall(r'market/listings/570/([^"\\]+)', pages[0]))
+    s30 = set(re.findall(r'market/listings/570/([^"\\]+)', pages.get(30, "")))
+    s60 = set(re.findall(r'market/listings/570/([^"\\]+)', pages.get(60, "")))
+    say("start=0: %d имён, start=30: %d, start=60: %d" % (len(s0), len(s30), len(s60)))
+    say("только в start=30: %s" % sorted(s30 - s0)[:10])
+    say("только в start=60: %s" % sorted(s60 - s0)[:10])
 
     say("")
-    say("--- окно вокруг 1-го и 20-го 'Quantity for sale' (±350) ---")
-    idx = [m.start() for m in re.finditer("Quantity for sale", b)]
-    say("вхождений: %d" % len(idx))
-    for k in (0, min(19, len(idx) - 1)):
-        if k < len(idx):
-            j = idx[k]
-            say("### вхождение %d (смещение %d)" % (k, j))
-            say(repr(b[max(0, j - 350):j + 350]))
+    say("=== что в остальном HTML: окно вокруг 'Prismatic:' до карточек ===")
+    b = pages[0]
+    first_card = b.find("Quantity for sale")
+    j = b.find("Prismatic:")
+    say("первое 'Prismatic:' на смещении %d, первые карточки на %d" % (j, first_card))
+    say(repr(b[max(0, j - 500):j + 900]))
+
+    say("")
+    say("=== есть ли данные всех 65 результатов в HTML (ищем 'total_count'/'results') ===")
+    for pat in ["total_count", "search_result", "market_listing_row",
+                "g_rgAssets", "rgSearchResults", "data-appid", "More results",
+                "Load more", "show_more"]:
+        say("   %6d  %r" % (b.count(pat), pat))
+
+    say("")
+    say("=== окно вокруг 40-го 'Prismatic:' ===")
+    idx = [m.start() for m in re.finditer(r"Prismatic:", b)]
+    say("всего вхождений 'Prismatic:': %d" % len(idx))
+    if len(idx) > 39:
+        k = idx[39]
+        say(repr(b[max(0, k - 400):k + 400]))
 except BaseException:
     say("СБОЙ: " + traceback.format_exc())
 
-say("")
-say("CWD=%s" % os.getcwd())
-say("LS=%s" % sorted(os.listdir("."))[:40])
 try:
     open("diag_search.txt", "w", encoding="utf-8").write("\n".join(out))
-    say("файл diag_search.txt записан")
 except BaseException:
-    say("файл не записан: " + traceback.format_exc())
+    out.append("файл не записан: " + traceback.format_exc())
+    open("diag_search.txt", "w", encoding="utf-8").write("\n".join(out))
 
 for cmd in (["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
             ["git", "config", "user.name", "github-actions[bot]"],
             ["git", "add", "-A"]):
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    say("git %s -> %s %s" % (" ".join(cmd[1:3]), r.returncode, (r.stdout + r.stderr).strip()[:200]))
-
-msg = "разметка поиска [skip ci]\n\n" + "\n".join(out)[:1200]
-r = subprocess.run(["git", "commit", "-m", msg], capture_output=True, text=True)
-say("commit -> %s %s" % (r.returncode, (r.stdout + r.stderr).strip()[:200]))
+    subprocess.run(cmd, capture_output=True, text=True)
+subprocess.run(["git", "commit", "-m", "разметка поиска 2 [skip ci]"],
+               capture_output=True, text=True)
 ref = os.environ.get("GITHUB_REF_NAME", "arena/617a7a31-arcane")
-r = subprocess.run(["git", "push", "origin", "HEAD:" + ref], capture_output=True, text=True)
-say("push -> %s %s" % (r.returncode, (r.stdout + r.stderr).strip()[:300]))
+subprocess.run(["git", "push", "origin", "HEAD:" + ref], capture_output=True, text=True)
 print("\n".join(out))
