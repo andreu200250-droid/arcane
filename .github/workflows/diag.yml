@@ -10,11 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Смотрим разметку страницы поиска
         run: python3 tools/diag_search.py
-      - name: Отчёт в ветку diag
+      - name: Отчёт в эту же ветку
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -B diag
           git add -f diag_search.txt
           git commit -q -m "разметка поиска [skip ci]" || echo "нечего коммитить"
-          git push -q -f origin HEAD:diag || echo "пуш не удался"
+          git push -q origin "HEAD:${{ github.ref_name }}" || echo "пуш не удался"
