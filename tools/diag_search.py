@@ -39,8 +39,12 @@ try:
           "&count=100", "fixtures/search_full.html")
     lurl = ("https://steamcommunity.com/market/listings/570/"
             + quote("Fractal Horns of Inner Abysm"))
-    fetch(lurl + "?start=0&count=20&currency=1", "fixtures/listings_p1.html")
-    fetch(lurl + "?start=20&count=20&currency=1", "fixtures/listings_p2.html")
+    # лоты Steam отдаёт по возрастанию цены, поэтому первые страницы — одни
+    # дешёвые лоты с дефолтным гемом. Берём страницы из разных частей списка,
+    # чтобы в харнессе были и разные гемы, и разные цены
+    for tag, start in (("p1", 0), ("p2", 20), ("p3", 100), ("p4", 200), ("p5", 300)):
+        fetch(lurl + "?start=%d&count=20&currency=1" % start,
+              "fixtures/listings_%s.html" % tag)
     say("итого: %s" % sorted(os.listdir("fixtures")))
 except BaseException:
     say("СБОЙ: " + traceback.format_exc())
