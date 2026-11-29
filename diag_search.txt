@@ -1,37 +1,73 @@
-=== варианты страницы поиска ===
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1 -> 200, 3785763 байт
-   (нет)                        карточек  30, самоцветов в ссылках 19
-      всего различных имён за все варианты ниже
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count=100 -> 200, 3896901 байт
-   &count=100                   карточек  65, самоцветов в ссылках 39
-      всего различных имён за все варианты ниже
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count=65 -> 200, 3896838 байт
-   &count=65                    карточек  65, самоцветов в ссылках 39
-      всего различных имён за все варианты ниже
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30&count=30 -> 200, 3787529 байт
-   &start=30&count=30           карточек  30, самоцветов в ссылках 19
-      всего различных имён за все варианты ниже
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30&count=100 -> 200, 3897783 байт
-   &start=30&count=100          карточек  65, самоцветов в ссылках 39
-      всего различных имён за все варианты ниже
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&sort_column=name&sort_dir=asc -> 200, 3788163 байт
-   &sort_column=name&sort_dir=asc карточек  30, самоцветов в ссылках 19
-      всего различных имён за все варианты ниже
-
-=== все ли 65 результатов лежат в React-кеше страницы ===
+=== парсер поиска: без count= и с count=100 ===
 fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1 -> 200, 3785762 байт
-   strHash в кеше: 30, различных: 30
-   самоцветы среди них: 19
-   distinct strHash (первые 40): ['Auspicious Prismatic Drake', 'Autographed Blade of Prismatic Grace', 'Autographed Offhand Blade of Prismatic Grace', 'Autographed Prismatic Drake', 'Autographed Tail of Prismatic Grace', 'Frozen Prismatic Drake', 'Infused Blade of Prismatic Grace', 'Infused Offhand Blade of Prismatic Grace', 'Inscribed Blade of Prismatic Grace', 'Inscribed Prismatic Drake', 'Offhand Blade of Prismatic Grace', 'Prismatic: Blossom Red', 'Prismatic: Blue', "Prismatic: Champion's Green", "Prismatic: Creator's Light", 'Prismatic: Deep Blue', 'Prismatic: Deep Green', 'Prismatic: Diretide Orange', 'Prismatic: Dungeon Doom', 'Prismatic: Earth Green', 'Prismatic: Ember Flame', 'Prismatic: Explosive Burst', 'Prismatic: Plague Grey', 'Prismatic: Plushy Shag', 'Prismatic: Purple', 'Prismatic: Red', 'Prismatic: Sea Green', 'Prismatic: Ships in the Night', 'Prismatic: Verdant Green', 'Prismatic: Vermillion Renewal']
-
-=== сколько страниц в кеше (pages:[...]) ===
-   pages[ на смещении 2996955, дальше: '\\"pages\\":[{\\"start\\":0,\\"total_count\\":65,\\"grouping\\":1,\\"facets\\":[],\\"results\\":[{\\"strHash\\":\\"Prismatic: Plague Gr'
-   вхождений '\"start\":' рядом с results: 1
+   (нет)        товаров 30, самоцветов 19
+      Blossom Red                  заявок   10, от   157.06
+      Blue                         заявок    1, от   144.29
+      Champion's Green             заявок   12, от    84.61
+      Creator's Light              заявок    9, от   231.09
+      Deep Blue                    заявок    8, от    81.00
+      Deep Green                   заявок    5, от    76.62
+      Diretide Orange              заявок   11, от    60.34
+      Dungeon Doom                 заявок   33, от    54.53
+      Earth Green                  заявок   12, от    84.25
+      Ember Flame                  заявок    3, от   132.49
+      Explosive Burst              заявок   18, от    23.52
+      Plague Grey                  заявок   11, от    46.74
+      Plushy Shag                  заявок    3, от   222.55
+      Purple                       заявок    5, от   163.03
+      Red                          заявок   19, от    35.14
+      Sea Green                    заявок    3, от   141.16
+      Ships in the Night           заявок   23, от    41.83
+      Verdant Green                заявок    2, от   110.24
+      Vermillion Renewal           заявок    8, от    88.24
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count=100 -> 200, 3896900 байт
+   &count=100   товаров 65, самоцветов 39
+      Blossom Red                  заявок   10, от   157.06
+      Blue                         заявок    1, от   144.29
+      Bright Green                 заявок    4, от   142.50
+      Bright Purple                заявок    4, от   154.53
+      Brusque Britches Beige       заявок   41, от    19.02
+      Champion's Blue              заявок    7, от    72.98
+      Champion's Green             заявок   12, от    84.61
+      Champion's Purple            заявок    3, от   156.00
+      Creator's Light              заявок    9, от   231.09
+      Crystalline Blue             заявок    9, от    67.91
+      Cursed Black                 заявок    4, от   239.98
+      Deep Blue                    заявок    8, от    81.00
+      Deep Green                   заявок    5, от    76.62
+      Diretide Orange              заявок   11, от    60.34
+      Dredge Earth                 заявок   31, от    17.03
+      Dungeon Doom                 заявок   33, от    54.53
+      Earth Green                  заявок   12, от    84.25
+      Ember Flame                  заявок    3, от   132.49
+      Explosive Burst              заявок   18, от    23.52
+      Glacial Flow                 заявок    1, от  1229.27
+      Gold                         заявок    3, от   132.30
+      Light Green                  заявок    7, от    69.73
+      Miasmatic Grey               заявок   45, от    52.91
+      Midas Gold                   заявок    2, от   942.12
+      Orange                       заявок    5, от    70.43
+      Placid Blue                  заявок    5, от   117.00
+      Plague Grey                  заявок   11, от    46.74
+      Plushy Shag                  заявок    3, от   222.55
+      Purple                       заявок    5, от   163.03
+      Red                          заявок   19, от    35.14
+      Reflection's Shade           заявок  205, от     5.00
+      Rubiline                     заявок    7, от   178.25
+      Sea Green                    заявок    3, от   141.16
+      Ships in the Night           заявок   23, от    41.83
+      Summer Warmth                заявок    3, от   127.00
+      Tnim S'nnam                  заявок   28, от    29.80
+      Unhallowed Ground            заявок   22, от    18.68
+      Verdant Green                заявок    2, от   110.24
+      Vermillion Renewal           заявок    8, от    88.24
 
 === страница лотов: сортировка по цене ===
-fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1 -> 200, 751294 байт
-   без сортировки: лотов 0, цены [] ... [], минимум -1.00
-fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort_column=price&sort_dir=asc -> 200, 753794 байт
-   &sort_column=price&sort_dir=asc  лотов 0, первые [], минимум -1.00
-fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort=price&sort_dir=asc -> 200, 753366 байт
-   &sort=price&sort_dir=asc         лотов 0, первые [], минимум -1.00
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1 -> 200, 751299 байт
+                                    лотов 20, первые [31.07, 32.7, 32.7, 32.7], минимум 31.07
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort_column=price&sort_dir=asc -> 200, 753798 байт
+   &sort_column=price&sort_dir=asc  лотов 20, первые [31.07, 32.7, 32.7, 32.7], минимум 31.07
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort=price&sort_dir=asc -> 200, 753372 байт
+   &sort=price&sort_dir=asc         лотов 20, первые [31.07, 32.7, 32.7, 32.7], минимум 31.07
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort_column=price&sort_dir=desc -> 200, 753859 байт
+   &sort_column=price&sort_dir=desc лотов 20, первые [31.07, 32.7, 32.7, 32.7], минимум 31.07
