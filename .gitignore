@@ -1,2 +1,5 @@
 scan.log
 public/
+.harness/
+.harness/
+__pycache__/
