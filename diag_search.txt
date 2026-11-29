@@ -1,0 +1,30 @@
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=5 -> 200, 3785714 байт, stderr=''
+len(body) = 3785714
+
+--- счётчики маркеров ---
+    30  '<a href="https://steamcommunity.com/market/listings/570/'
+     0  'href=\\"https://steamcommunity.com/market/listings/570/'
+    30  'market/listings/570/'
+   114  'Prismatic:'
+    19  'Prismatic%3A'
+    30  'Quantity for sale'
+    30  'From $'
+     0  'market_listing_row_link'
+     0  'search_result_row'
+     0  '\\"Quantity'
+вариант «как сейчас: <a href="..."»: товаров 30, самоцветов 0
+вариант «любое появление market/listings/570/»: товаров 30, самоцветов 0
+
+--- кого не хватает текущему варианту ---
+в разметке по тексту: 21 самоцветов
+пропущено: ['Blossom Red', 'Blue', 'Champion', "Champion's Green", 'Creator', "Creator's Light", 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom', 'Earth Green', 'Ember Flame', 'Plague Grey', 'Plushy Shag', 'Purple', 'Red', 'Rubiline', 'Sea Green', 'Ships in the Night', 'Verdant Green', 'Vermillion Renewal']
+
+--- окно вокруг 1-го и 20-го 'Quantity for sale' (±350) ---
+вхождений: 30
+### вхождение 0 (смещение 3708657)
+'-9KwlBY1L_18myuGuq1wfhWSaZgMttydbPaERSR0Wqmu7LAocGJa52EC1ROWbxM-sCniY6Vlnut6tuwGwERyozMbmriZe6fOsO6c4IaGRWmTHluh057U-SnG3kx4m4jnLioH-EZRNU4I)"></div></div></div><div class="EnFuoPFRUQw- Psv8L3U3Y44- Qhm6jOAQZog-" style="--direction:column;--justify:end"><span class="NWgTAn1-iiQ- IokSIloSPlA-" style="--text-color:var(--color-text-body-description)">Quantity for sale: <span class="IokSIloSPlA-">11</span></span><div class="AShqAv8lMaM- _6a7OqoYm0ek- _-1PRvvg35hk- P5l1h4VfEfg- Psv8L3U3Y44- _0Yp9qPJ4rvQ- Qhm6jOAQZog-" style="--background:var(--color-dull-8);--justify:center;--align:center"><span class="IokSIloSPlA-" style="--text-color:var(--color-text-body-subtitle)">From $46.74</span></div></di'
+### вхождение 19 (смещение 3747754)
+'wfhWSaZgMttydbPaERSR0Wqmu7LAocGIa5zlm5VeSb0MOtOWKT91dy-4m7-VDrTQT1jJfn8iwVvvb6PPM7cPGRXGTExbYl5-c5H33nxUsmsGzcytn8dnyRbQMlW5pyRflK7Ef27gRwBA)"></div></div></div><div class="EnFuoPFRUQw- Psv8L3U3Y44- Qhm6jOAQZog-" style="--direction:column;--justify:end"><span class="NWgTAn1-iiQ- IokSIloSPlA-" style="--text-color:var(--color-text-body-description)">Quantity for sale: <span class="IokSIloSPlA-">40</span></span><div class="AShqAv8lMaM- _6a7OqoYm0ek- _-1PRvvg35hk- P5l1h4VfEfg- Psv8L3U3Y44- _0Yp9qPJ4rvQ- Qhm6jOAQZog-" style="--background:var(--color-dull-8);--justify:center;--align:center"><span class="IokSIloSPlA-" style="--text-color:var(--color-text-body-subtitle)">From $0.04</span></div></div'
+
+CWD=/home/runner/work/arcane/arcane
+LS=['.git', '.github', '.gitignore', 'docs', 'dota-gem-monitor', 'gem-prices.json', 'index.html', 'scan-state.json', 'tools']
