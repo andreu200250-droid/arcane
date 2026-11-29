@@ -1,30 +1,60 @@
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=5 -> 200, 3785714 байт, stderr=''
-len(body) = 3785714
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1
+   -> 200, 3785713 байт
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30
+   -> 200, 3786596 байт
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=60
+   -> 200, 3786597 байт
 
---- счётчики маркеров ---
-    30  '<a href="https://steamcommunity.com/market/listings/570/'
-     0  'href=\\"https://steamcommunity.com/market/listings/570/'
-    30  'market/listings/570/'
-   114  'Prismatic:'
-    19  'Prismatic%3A'
-    30  'Quantity for sale'
-    30  'From $'
-     0  'market_listing_row_link'
-     0  'search_result_row'
-     0  '\\"Quantity'
-вариант «как сейчас: <a href="..."»: товаров 30, самоцветов 0
-вариант «любое появление market/listings/570/»: товаров 30, самоцветов 0
+=== start=0: len=3785713 ===
+       30  '<a href="https://steamcommunity.com/market/listings/570/'
+       30  'market/listings/570/'
+       30  'Quantity for sale'
+       30  'From $'
+       19  'Prismatic%3A'
+      114  'Prismatic:'
+   самоцветов в ссылках: 19
+   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
 
---- кого не хватает текущему варианту ---
-в разметке по тексту: 21 самоцветов
-пропущено: ['Blossom Red', 'Blue', 'Champion', "Champion's Green", 'Creator', "Creator's Light", 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom', 'Earth Green', 'Ember Flame', 'Plague Grey', 'Plushy Shag', 'Purple', 'Red', 'Rubiline', 'Sea Green', 'Ships in the Night', 'Verdant Green', 'Vermillion Renewal']
+=== start=30: len=3786596 ===
+       30  '<a href="https://steamcommunity.com/market/listings/570/'
+       30  'market/listings/570/'
+       30  'Quantity for sale'
+       30  'From $'
+       19  'Prismatic%3A'
+      114  'Prismatic:'
+   самоцветов в ссылках: 19
+   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
 
---- окно вокруг 1-го и 20-го 'Quantity for sale' (±350) ---
-вхождений: 30
-### вхождение 0 (смещение 3708657)
-'-9KwlBY1L_18myuGuq1wfhWSaZgMttydbPaERSR0Wqmu7LAocGJa52EC1ROWbxM-sCniY6Vlnut6tuwGwERyozMbmriZe6fOsO6c4IaGRWmTHluh057U-SnG3kx4m4jnLioH-EZRNU4I)"></div></div></div><div class="EnFuoPFRUQw- Psv8L3U3Y44- Qhm6jOAQZog-" style="--direction:column;--justify:end"><span class="NWgTAn1-iiQ- IokSIloSPlA-" style="--text-color:var(--color-text-body-description)">Quantity for sale: <span class="IokSIloSPlA-">11</span></span><div class="AShqAv8lMaM- _6a7OqoYm0ek- _-1PRvvg35hk- P5l1h4VfEfg- Psv8L3U3Y44- _0Yp9qPJ4rvQ- Qhm6jOAQZog-" style="--background:var(--color-dull-8);--justify:center;--align:center"><span class="IokSIloSPlA-" style="--text-color:var(--color-text-body-subtitle)">From $46.74</span></div></di'
-### вхождение 19 (смещение 3747754)
-'wfhWSaZgMttydbPaERSR0Wqmu7LAocGIa5zlm5VeSb0MOtOWKT91dy-4m7-VDrTQT1jJfn8iwVvvb6PPM7cPGRXGTExbYl5-c5H33nxUsmsGzcytn8dnyRbQMlW5pyRflK7Ef27gRwBA)"></div></div></div><div class="EnFuoPFRUQw- Psv8L3U3Y44- Qhm6jOAQZog-" style="--direction:column;--justify:end"><span class="NWgTAn1-iiQ- IokSIloSPlA-" style="--text-color:var(--color-text-body-description)">Quantity for sale: <span class="IokSIloSPlA-">40</span></span><div class="AShqAv8lMaM- _6a7OqoYm0ek- _-1PRvvg35hk- P5l1h4VfEfg- Psv8L3U3Y44- _0Yp9qPJ4rvQ- Qhm6jOAQZog-" style="--background:var(--color-dull-8);--justify:center;--align:center"><span class="IokSIloSPlA-" style="--text-color:var(--color-text-body-subtitle)">From $0.04</span></div></div'
+=== start=60: len=3786597 ===
+       30  '<a href="https://steamcommunity.com/market/listings/570/'
+       30  'market/listings/570/'
+       30  'Quantity for sale'
+       30  'From $'
+       19  'Prismatic%3A'
+      114  'Prismatic:'
+   самоцветов в ссылках: 19
+   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
 
-CWD=/home/runner/work/arcane/arcane
-LS=['.git', '.github', '.gitignore', 'docs', 'dota-gem-monitor', 'gem-prices.json', 'index.html', 'scan-state.json', 'tools']
+=== чем отличаются страницы ===
+start=0: 30 имён, start=30: 30, start=60: 30
+только в start=30: []
+только в start=60: []
+
+=== что в остальном HTML: окно вокруг 'Prismatic:' до карточек ===
+первое 'Prismatic:' на смещении 2997056, первые карточки на 3708656
+' Noir Sale\\",\\"matches\\":\\"26\\"}}}}},\\"dataUpdateCount\\":1,\\"dataUpdatedAt\\":1795965772395,\\"error\\":null,\\"errorUpdateCount\\":0,\\"errorUpdatedAt\\":0,\\"fetchFailureCount\\":0,\\"fetchFailureReason\\":null,\\"fetchMeta\\":null,\\"isInvalidated\\":false,\\"status\\":\\"success\\",\\"fetchStatus\\":\\"idle\\"},\\"queryKey\\":[\\"marketfilters\\",753],\\"queryHash\\":\\"[\\\\\\"marketfilters\\\\\\",753]\\"},{\\"state\\":{\\"data\\":{\\"pages\\":[{\\"start\\":0,\\"total_count\\":65,\\"grouping\\":1,\\"facets\\":[],\\"results\\":[{\\"strHash\\":\\"Prismatic: Plague Grey\\",\\"cSellOrders\\":11,\\"cBuyOrders\\":0,\\"unSteamFee\\":203,\\"unPublisherFee\\":406,\\"eCurrency\\":1,\\"strMinSellSubtotal\\":\\"$46.74\\",\\"asset_description\\":{\\"appid\\":570,\\"classid\\":\\"230158277\\",\\"background_color\\":\\"\\",\\"icon_url\\":\\"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttydbPaERSR0Wqmu7LAocGJa52EC1ROWbxM-sCniY6Vlnut6tuwGwERyozMbmriZe6fOsO6c4IaGRWmTHluh057U-SnG3kx4m4jnLioH-EZRNU4I\\",\\"descriptions\\":[],\\"tradable\\":true,\\"actions\\":[],\\"owner_descriptions\\":[],\\"owner_actions\\":[],\\"fraudwarnings\\":[],\\"name\\":\\"Prismatic: Plague Grey\\",\\"name_color\\":\\"D2D2D2\\",\\"type\\":\\"Mythical Prismatic Gem\\",\\"market_name\\":\\"Prismatic: Plague Grey\\",\\"market_hash_name\\":\\"Prismatic: Plague Grey\\",\\"market_actions\\":[],\\"commodity\\":false,\\"tags\\":[],\\"market_bucket_group_name\\":\\"Prismatic: Plague Grey\\",\\"market_bucket_group_id\\":\\"\\"},\\"app\\":{\\"appid\\":570,\\"strName\\":\\'
+
+=== есть ли данные всех 65 результатов в HTML (ищем 'total_count'/'results') ===
+        1  'total_count'
+        0  'search_result'
+        0  'market_listing_row'
+        0  'g_rgAssets'
+        0  'rgSearchResults'
+        0  'data-appid'
+        0  'More results'
+        0  'Load more'
+        0  'show_more'
+
+=== окно вокруг 40-го 'Prismatic:' ===
+всего вхождений 'Prismatic:': 114
+'iptions\\":[],\\"tradable\\":true,\\"actions\\":[],\\"owner_descriptions\\":[],\\"owner_actions\\":[],\\"fraudwarnings\\":[],\\"name\\":\\"Prismatic: Creator\'s Light\\",\\"name_color\\":\\"D2D2D2\\",\\"type\\":\\"Mythical Prismatic Gem\\",\\"market_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_hash_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_actions\\":[],\\"commodity\\":false,\\"tags\\":[],\\"market_bucket_group_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_bucket_group_id\\":\\"\\"},\\"app\\":{\\"appid\\":570,\\"strName\\":\\"Dota 2\\",\\"strIcon\\":\\"https://shared.fastly.steamstatic.com/community_assets/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg\\"}},{\\"strHash\\":\\"Inscribed Prismatic Drake\\",\\"cSellOrders\\":14,\\"cBuyOrders\\":0,\\"unSteamFee\\":1,\\"unPublisherFee\\":2,\\"eCurrency\\":1,\\"strMinSellSubtotal\\":\\"'
