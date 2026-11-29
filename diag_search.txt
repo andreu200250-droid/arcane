@@ -1,60 +1,37 @@
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1
-   -> 200, 3785713 байт
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30
-   -> 200, 3786596 байт
-fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=60
-   -> 200, 3786597 байт
+=== варианты страницы поиска ===
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1 -> 200, 3785763 байт
+   (нет)                        карточек  30, самоцветов в ссылках 19
+      всего различных имён за все варианты ниже
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count=100 -> 200, 3896901 байт
+   &count=100                   карточек  65, самоцветов в ссылках 39
+      всего различных имён за все варианты ниже
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count=65 -> 200, 3896838 байт
+   &count=65                    карточек  65, самоцветов в ссылках 39
+      всего различных имён за все варианты ниже
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30&count=30 -> 200, 3787529 байт
+   &start=30&count=30           карточек  30, самоцветов в ссылках 19
+      всего различных имён за все варианты ниже
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&start=30&count=100 -> 200, 3897783 байт
+   &start=30&count=100          карточек  65, самоцветов в ссылках 39
+      всего различных имён за все варианты ниже
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&sort_column=name&sort_dir=asc -> 200, 3788163 байт
+   &sort_column=name&sort_dir=asc карточек  30, самоцветов в ссылках 19
+      всего различных имён за все варианты ниже
 
-=== start=0: len=3785713 ===
-       30  '<a href="https://steamcommunity.com/market/listings/570/'
-       30  'market/listings/570/'
-       30  'Quantity for sale'
-       30  'From $'
-       19  'Prismatic%3A'
-      114  'Prismatic:'
-   самоцветов в ссылках: 19
-   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
+=== все ли 65 результатов лежат в React-кеше страницы ===
+fetch https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1 -> 200, 3785762 байт
+   strHash в кеше: 30, различных: 30
+   самоцветы среди них: 19
+   distinct strHash (первые 40): ['Auspicious Prismatic Drake', 'Autographed Blade of Prismatic Grace', 'Autographed Offhand Blade of Prismatic Grace', 'Autographed Prismatic Drake', 'Autographed Tail of Prismatic Grace', 'Frozen Prismatic Drake', 'Infused Blade of Prismatic Grace', 'Infused Offhand Blade of Prismatic Grace', 'Inscribed Blade of Prismatic Grace', 'Inscribed Prismatic Drake', 'Offhand Blade of Prismatic Grace', 'Prismatic: Blossom Red', 'Prismatic: Blue', "Prismatic: Champion's Green", "Prismatic: Creator's Light", 'Prismatic: Deep Blue', 'Prismatic: Deep Green', 'Prismatic: Diretide Orange', 'Prismatic: Dungeon Doom', 'Prismatic: Earth Green', 'Prismatic: Ember Flame', 'Prismatic: Explosive Burst', 'Prismatic: Plague Grey', 'Prismatic: Plushy Shag', 'Prismatic: Purple', 'Prismatic: Red', 'Prismatic: Sea Green', 'Prismatic: Ships in the Night', 'Prismatic: Verdant Green', 'Prismatic: Vermillion Renewal']
 
-=== start=30: len=3786596 ===
-       30  '<a href="https://steamcommunity.com/market/listings/570/'
-       30  'market/listings/570/'
-       30  'Quantity for sale'
-       30  'From $'
-       19  'Prismatic%3A'
-      114  'Prismatic:'
-   самоцветов в ссылках: 19
-   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
+=== сколько страниц в кеше (pages:[...]) ===
+   pages[ на смещении 2996955, дальше: '\\"pages\\":[{\\"start\\":0,\\"total_count\\":65,\\"grouping\\":1,\\"facets\\":[],\\"results\\":[{\\"strHash\\":\\"Prismatic: Plague Gr'
+   вхождений '\"start\":' рядом с results: 1
 
-=== start=60: len=3786597 ===
-       30  '<a href="https://steamcommunity.com/market/listings/570/'
-       30  'market/listings/570/'
-       30  'Quantity for sale'
-       30  'From $'
-       19  'Prismatic%3A'
-      114  'Prismatic:'
-   самоцветов в ссылках: 19
-   первые 8: ['Blossom Red', 'Blue', 'Champion&#x27;s Green', 'Creator&#x27;s Light', 'Deep Blue', 'Deep Green', 'Diretide Orange', 'Dungeon Doom']
-
-=== чем отличаются страницы ===
-start=0: 30 имён, start=30: 30, start=60: 30
-только в start=30: []
-только в start=60: []
-
-=== что в остальном HTML: окно вокруг 'Prismatic:' до карточек ===
-первое 'Prismatic:' на смещении 2997056, первые карточки на 3708656
-' Noir Sale\\",\\"matches\\":\\"26\\"}}}}},\\"dataUpdateCount\\":1,\\"dataUpdatedAt\\":1795965772395,\\"error\\":null,\\"errorUpdateCount\\":0,\\"errorUpdatedAt\\":0,\\"fetchFailureCount\\":0,\\"fetchFailureReason\\":null,\\"fetchMeta\\":null,\\"isInvalidated\\":false,\\"status\\":\\"success\\",\\"fetchStatus\\":\\"idle\\"},\\"queryKey\\":[\\"marketfilters\\",753],\\"queryHash\\":\\"[\\\\\\"marketfilters\\\\\\",753]\\"},{\\"state\\":{\\"data\\":{\\"pages\\":[{\\"start\\":0,\\"total_count\\":65,\\"grouping\\":1,\\"facets\\":[],\\"results\\":[{\\"strHash\\":\\"Prismatic: Plague Grey\\",\\"cSellOrders\\":11,\\"cBuyOrders\\":0,\\"unSteamFee\\":203,\\"unPublisherFee\\":406,\\"eCurrency\\":1,\\"strMinSellSubtotal\\":\\"$46.74\\",\\"asset_description\\":{\\"appid\\":570,\\"classid\\":\\"230158277\\",\\"background_color\\":\\"\\",\\"icon_url\\":\\"i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttydbPaERSR0Wqmu7LAocGJa52EC1ROWbxM-sCniY6Vlnut6tuwGwERyozMbmriZe6fOsO6c4IaGRWmTHluh057U-SnG3kx4m4jnLioH-EZRNU4I\\",\\"descriptions\\":[],\\"tradable\\":true,\\"actions\\":[],\\"owner_descriptions\\":[],\\"owner_actions\\":[],\\"fraudwarnings\\":[],\\"name\\":\\"Prismatic: Plague Grey\\",\\"name_color\\":\\"D2D2D2\\",\\"type\\":\\"Mythical Prismatic Gem\\",\\"market_name\\":\\"Prismatic: Plague Grey\\",\\"market_hash_name\\":\\"Prismatic: Plague Grey\\",\\"market_actions\\":[],\\"commodity\\":false,\\"tags\\":[],\\"market_bucket_group_name\\":\\"Prismatic: Plague Grey\\",\\"market_bucket_group_id\\":\\"\\"},\\"app\\":{\\"appid\\":570,\\"strName\\":\\'
-
-=== есть ли данные всех 65 результатов в HTML (ищем 'total_count'/'results') ===
-        1  'total_count'
-        0  'search_result'
-        0  'market_listing_row'
-        0  'g_rgAssets'
-        0  'rgSearchResults'
-        0  'data-appid'
-        0  'More results'
-        0  'Load more'
-        0  'show_more'
-
-=== окно вокруг 40-го 'Prismatic:' ===
-всего вхождений 'Prismatic:': 114
-'iptions\\":[],\\"tradable\\":true,\\"actions\\":[],\\"owner_descriptions\\":[],\\"owner_actions\\":[],\\"fraudwarnings\\":[],\\"name\\":\\"Prismatic: Creator\'s Light\\",\\"name_color\\":\\"D2D2D2\\",\\"type\\":\\"Mythical Prismatic Gem\\",\\"market_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_hash_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_actions\\":[],\\"commodity\\":false,\\"tags\\":[],\\"market_bucket_group_name\\":\\"Prismatic: Creator\'s Light\\",\\"market_bucket_group_id\\":\\"\\"},\\"app\\":{\\"appid\\":570,\\"strName\\":\\"Dota 2\\",\\"strIcon\\":\\"https://shared.fastly.steamstatic.com/community_assets/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg\\"}},{\\"strHash\\":\\"Inscribed Prismatic Drake\\",\\"cSellOrders\\":14,\\"cBuyOrders\\":0,\\"unSteamFee\\":1,\\"unPublisherFee\\":2,\\"eCurrency\\":1,\\"strMinSellSubtotal\\":\\"'
+=== страница лотов: сортировка по цене ===
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1 -> 200, 751294 байт
+   без сортировки: лотов 0, цены [] ... [], минимум -1.00
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort_column=price&sort_dir=asc -> 200, 753794 байт
+   &sort_column=price&sort_dir=asc  лотов 0, первые [], минимум -1.00
+fetch https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Abysm?start=0&count=20&currency=1&sort=price&sort_dir=asc -> 200, 753366 байт
+   &sort=price&sort_dir=asc         лотов 0, первые [], минимум -1.00
