@@ -62,7 +62,7 @@ jobs:
                                    # лотов весят по 700 КБ; остальное — запас на повторы
                                    # и на цены продаж самоцветов)
           SALE_GAP = 1.5          # пауза перед ценами продаж: эндпоинт лёгкий, отдаёт JSON
-          SALE_MAX = 40           # сколько гемов максимум дотягиваем до цен продаж за скан
+          SALE_MAX = 60           # сколько гемов максимум дотягиваем до цен продаж за скан
           THIN = 2                # сколько заявок — ещё «тонкий рынок»: одна заявка врёт
           CACHE = "gem-prices.json"   # цены последних зафиксированных продаж, живёт в main
           LOG = []
@@ -267,9 +267,14 @@ jobs:
               деплоем, поэтому опираемся только на текст. Имя товара — из ссылки
               на его лот, тип — из первой подписи карточки, число заявок и цена —
               из подписей «Quantity for sale» и «From $». currency=1 — иначе Steam
-              отдаст цены в валюте по адресу прогона, а не в долларах."""
+              отдаст цены в валюте по адресу прогона, а не в долларах.
+              count=100 — иначе в HTML попадает лишь первая страница выдачи
+              (30 карточек из 65): страница догружает остальное сама, а мы
+              страницу не исполняем. Без count=100 половина самоцветов из поиска
+              пропадала, их цены приходилось добирать по одному запросу — и при
+              отказе Steam лоты с таким гемом выпадали из таблицы целиком."""
               url = ("https://steamcommunity.com/market/search?q=%s&appid=570&currency=1"
-                     % quote(q))
+                     "&count=100" % quote(q))
               body = get(url, tries=2, want="Quantity for sale")
               out = []
               # каждая карточка товара — ссылка на его лот; всё до следующей
@@ -418,7 +423,9 @@ jobs:
 
           def sale(name):
               """Цена гема по фактическим продажам: Steam держит её в priceoverview
-              (медиана продаж и их объём). None — продаж в окне нет, False — отказ."""
+              (медиана продаж и их объём). None — продаж в окне нет, False — отказ.
+              Заодно отдаём самую дешёвую заявку: она нужна, чтобы цена гема
+              пережила отказ Steam (кеш), а не пропала из таблицы."""
               url = ("https://steamcommunity.com/market/priceoverview/?appid=570"
                      "&market_hash_name=%s&currency=1" % quote("Prismatic: " + name))
               try:
@@ -426,21 +433,32 @@ jobs:
                   d = json.loads(body)
                   vol = int(str(d.get("volume") or "0").replace(",", "") or 0)
                   med = (d.get("median_price") or "").replace("$", "").replace(",", "")
+                  low = (d.get("lowest_price") or "").replace("$", "").replace(",", "")
                   if vol <= 0 or not med:
                       return None
-                  return {"v": float(med), "n": vol}
+                  return {"v": float(med), "n": vol,
+                          "ask": float(low) if low else None}
               except Exception as e:
                   log("  продажи %s: %s" % (name, e))
                   return False
 
 
-          def enrich(g, cache, need):
+          def enrich(g, cache, need, cnt):
               """Основа оценки гема: свежие продажи Steam, иначе последняя
               зафиксированная нами продажа (с датой), иначе самая дешёвая заявка.
-              Отдаёт {гем: {"v", "d", "sale"}} — «sale» значит «цена по сделкам»."""
+              Отдаёт {гем: {"v", "d", "sale"}} — «sale» значит «цена по сделкам».
+              cnt — сколько лотов с этим гемом: по нему решаем, кому цена нужнее."""
               out, fails = {}, 0
-              # тонкие рынки первыми: именно у них заявка одна и врёт сильнее всего
-              names = sorted(need, key=lambda x: (g[x]["n"] is None, g[x]["n"] or 0))[:SALE_MAX]
+              # тонкие рынки первыми: именно у них заявка одна и врёт сильнее всего.
+              # Дальше — по числу лотов с этим гемом: оно известно всегда, а вот
+              # число заявок из поиска известно не всем (поиск мог не отдаться),
+              # и опора на него отдавала бы цены продаж случайному набору гемов —
+              # ровно из-за этого таблица менялась от прогона к прогону
+
+              def _sale_key(x):
+                  n = g[x]["n"]
+                  return (0 if (n is not None and n <= THIN) else 1, -cnt.get(x, 0))
+              names = sorted(need, key=_sale_key)[:SALE_MAX]
               for name in names:
                   if STOP[0] or time.time() > DEADLINE[0]:
                       log("  продажи: Steam не пускает или время вышло — "
@@ -454,7 +472,10 @@ jobs:
                   s = sale(name)
                   if s:
                       fails = 0
-                      cache[name.lower()] = {"v": s["v"], "d": ymd(), "n": s["n"]}
+                      c = {"v": s["v"], "d": ymd(), "n": s["n"]}
+                      if s.get("ask"):
+                          c["ask"] = s["ask"]   # запас на случай отказа Steam
+                      cache[name.lower()] = c
                       out[name] = {"v": s["v"], "d": ymd(), "sale": True}
                       log("  %s: продажа %s (объём %d)" % (name, rub(s["v"]), s["n"]))
                       continue
@@ -463,10 +484,15 @@ jobs:
                   else:
                       fails = 0           # продаж в окне нет — связь живая, не отказ
                   c = cache.get(name.lower())
-                  if c:
+                  if c and c.get("v"):
                       out[name] = {"v": c["v"], "d": c.get("d", "?"), "sale": True}
                       log("  %s: свежих продаж нет — цена по последней "
                           "зафиксированной (%s)" % (name, c.get("d", "?")))
+                  elif c and c.get("ask"):
+                      # продажи не зафиксированы, зато есть прошлая заявка
+                      out[name] = {"v": c["ask"], "d": "", "sale": False}
+                      log("  %s: продаж нет — цена по прошлой заявке %s"
+                          % (name, rub(c["ask"])))
                   else:
                       out[name] = {"v": g[name]["ask"], "d": "", "sale": False}
                       # число заявок неизвестно (взяли его из priceoverview) —
@@ -478,8 +504,10 @@ jobs:
                   if name in out:
                       continue
                   c = cache.get(name.lower())
-                  if c:
+                  if c and c.get("v"):
                       out[name] = {"v": c["v"], "d": c.get("d", "?"), "sale": True}
+                  elif c and c.get("ask"):
+                      out[name] = {"v": c["ask"], "d": "", "sale": False}
                   else:
                       out[name] = {"v": g[name]["ask"], "d": "", "sale": False}
               return out
@@ -562,14 +590,44 @@ jobs:
                           # число заявок неизвестно — None, а not выдуманное число:
                           # в таблице такое не показываем вовсе
                           g[nm] = {"ask": a, "n": None}
+                          # заявку запомним: если в следующий раз Steam не ответит,
+                          # лот всё равно останется в таблице — со прошлой ценой
+                          c = cache.get(nm.lower())
+                          if not isinstance(c, dict):
+                              c = {}
+                          c["ask"] = a
+                          cache[nm.lower()] = c
                           log("  %s: поиск не отдал — заявка %s из priceoverview"
                               % (nm, rub(a)))
+                          continue
+                      # Steam не ответил: цена могла остаться в кеше с прошлого
+                      # прогона. Выбросить лот из-за одного отказа нельзя —
+                      # именно так таблица и «меняла своё мнение» между прогонами
+                      c = cache.get(nm.lower())
+                      if isinstance(c, dict) and c.get("ask"):
+                          g[nm] = {"ask": c["ask"], "n": None}
+                          log("  %s: Steam не ответил — заявка из кеша %s"
+                              % (nm, rub(c["ask"])))
                   need = {n for n in need if n in g}
-                  print("scan: sale")
-                  S = enrich(g, cache, need)
-                  # версии одной арканы — по сути один предмет: пара цена+гем не дублируется
-                  seen, uniq = set(), []
+                  without = sorted({l["gem"] for l in lots
+                                    if l.get("gem") and l["gem"] != default_gem
+                                    and l["gem"] not in g})
+                  if without:
+                      log("  цены нет совсем, лоты не показываем: %s"
+                          % ", ".join(without))
+                  # сколько лотов с каждым гемом — по этому раздаём цены продаж
+                  cnt = {}
                   for l in lots:
+                      if l.get("gem") and l["gem"] != default_gem:
+                          cnt[l["gem"]] = cnt.get(l["gem"], 0) + 1
+                  print("scan: sale")
+                  S = enrich(g, cache, need, cnt)
+                  # версии одной арканы — по сути один предмет: пара цена+гем не дублируется.
+                  # Какую из версий показать, выбираем по правилу (сначала базовая,
+                  # потом по алфавиту), а не по порядку скана: иначе одна и та же
+                  # строка между прогонами то с подписью «Exalted», то без неё
+                  seen, uniq = set(), []
+                  for l in sorted(lots, key=lambda x: (x["ver"] != name, x["ver"], x["id"])):
                       k = (l["price"], l["gem"])
                       if k not in seen:
                           seen.add(k)
@@ -682,7 +740,9 @@ jobs:
                       .replace("%%CARDS%%", cards)
                       .replace("%%ROWS%%", "".join(rows))
                       .replace("%%STAMP%%", stamp)
-                      .replace("%%COUNT%%", str(len(deals)))
+                      # в счётчике — только то, что видно в таблице: лоты с
+                      # дефолтным гемом мы не показываем, и считать их незачем
+                      .replace("%%COUNT%%", str(len([d for d in deals if not d["def"]])))
                       .replace("%%TB%%", cheap_line("Terrorblade"))
                       .replace("%%GEMS%%", str(len(S)))
                       .replace("%%SALES%%", str(sum(1 for v in S.values() if v["sale"]))))
