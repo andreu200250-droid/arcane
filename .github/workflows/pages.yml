@@ -101,6 +101,13 @@ jobs:
           BLOCK = [0.0]               # Steam сердится: до этого времени не просим ничего
           STOP = [False]              # Steam не пускает: дальше просить бессмысленно
           PROBE = [0]                 # отказов подряд на страницах лотов
+          # Скан оборвался на середине: лоты прочитаны не все. Такой неполный
+          # снимок публиковать нельзя — сайт начнёт «менять своё мнение»: в
+          # одном прогоне таблица на 350 строк, в другом на те же 194, хотя
+          # лоты никто не скупал. При обрыве оставляем прошлый снимок.
+          TRUNC = [False]             # лоты прочитаны не все
+          LOST = [[]]                 # гемы, которые были на сайте, а теперь без цены
+          SHOWN = [set()]             # гемы на опубликованном снимке (index.html в main)
 
 
           def get(url, tries=4, want=None, gap=None):
@@ -218,12 +225,19 @@ jobs:
                       break
                   log("  страница пустая при total_count=%d — повтор" % total)
                   nap(10)
+              if total and not rows:
+                  # Steam сказал, что лоты есть, а разобрать не удалось ни одного:
+                  # снимать снимок по такой странице нечего
+                  TRUNC[0] = True
+                  log("  %s: лотов %d, а разобрать не удалось ни одного" % (name, total))
               for start in range(PAGE, total, PAGE):
                   if STOP[0]:
                       log("  Steam не пускает — остальные страницы не прошу")
+                      TRUNC[0] = True
                       break
                   if time.time() > DEADLINE[0]:
                       log("  время скана вышло — остальные страницы пропускаю")
+                      TRUNC[0] = True
                       break
                   chunk = []
                   for attempt in range(2):
@@ -241,6 +255,7 @@ jobs:
                       nap(10)
                   if not chunk:
                       log("  страница start=%d так и не отдалась — дальше не иду" % start)
+                      TRUNC[0] = True
                       break
                   rows += chunk
               log("  %s: разобрано %d лотов, с самоцветом %d" % (name, len(rows), sum(1 for r in rows if r["gem"])))
@@ -520,6 +535,14 @@ jobs:
           def main():
               DEADLINE[0] = time.time() + SCAN_LIMIT
               log("прогон с адреса %s" % os.environ.get("RUN_IP", "неизвестно"))
+              # Что уже показано на сайте: страница лежит в main (её публикует
+              # шаг ниже). Сравниваем с ней новый снимок — если гем с сайта
+              # пропал, снимок неполный и публиковать его нельзя.
+              try:
+                  old = pathlib.Path("index.html").read_text(encoding="utf-8")
+                  SHOWN[0] = {m.lower() for m in re.findall(r'data-gem="([^"]+)"', old)}
+              except Exception:
+                  SHOWN[0] = set()
               print("scan: gems")
               # Поиск мог не отдаться — это не беда: заявки гемов тогда добудем
               # из priceoverview (ask_price), снимок всё равно соберётся
@@ -537,12 +560,14 @@ jobs:
                   except Exception as e:
                       print("  скан %s не удался: %s" % (name, e))
                       got = []
+                      TRUNC[0] = True
                   for l in got:
                       l["ver"] = name
                   lots += got
                   # потом остальные версии той же арканы: Exalted, Inscribed, Corrupted...
                   if STOP[0]:
                       log("  Steam не пускает — версии не ищу")
+                      TRUNC[0] = True
                       continue
                   try:
                       vlist = [v for v in variants(name) if v != name]
@@ -556,9 +581,11 @@ jobs:
                   for vname in vlist:
                       if STOP[0]:
                           log("  Steam не пускает — остальные версии не прошу")
+                          TRUNC[0] = True
                           break
                       if time.time() > DEADLINE[0]:
                           log("  время скана вышло — остальные версии пропускаю")
+                          TRUNC[0] = True
                           break
                       log("  версия: %s" % vname)
                       try:
@@ -615,6 +642,14 @@ jobs:
                   if without:
                       log("  цены нет совсем, лоты не показываем: %s"
                           % ", ".join(without))
+                      # Гем был на сайте, а теперь цены для него нет совсем —
+                      # его лоты выпадут из таблицы, и снимок разом станет
+                      # меньше прошлого, хотя лоты никто не скупал. Это и есть
+                      # «сайт меняет своё мнение»: такой снимок не публикуем.
+                      lost = [nm for nm in without if nm.lower() in SHOWN[0]]
+                      if lost:
+                          LOST[0] = lost
+                          log("  на сайте были, а теперь без цены: %s" % ", ".join(lost))
                   # сколько лотов с каждым гемом — по этому раздаём цены продаж
                   cnt = {}
                   for l in lots:
@@ -649,6 +684,24 @@ jobs:
                                     "pct": 100.0 * (setp - l["price"]) / setp,
                                     "def": l["gem"] == default_gem, "url": l["url"],
                                     "sale": s["sale"], "sd": s.get("d", "")})
+              if TRUNC[0]:
+                  # Скан оборвался на середине — лоты прочитаны не все. Такой
+                  # снимок публиковать нельзя: он меньше прошлого, хотя лоты
+                  # никто не скупал, и сайт начнёт «менять своё мнение». Оставляем
+                  # прошлый снимок, прогон при этом зелёный.
+                  why = ("Steam перестал пускать к страницам лотов" if STOP[0]
+                         else "время скана вышло или страница не отдалась")
+                  log("СБОЙ: скан оборвался (%s), лотов прочитано не все — "
+                      "оставлен прошлый снимок сайта, прогон не роняем" % why)
+                  return
+              if LOST[0]:
+                  # Гемы, которые сайт уже показывал, остались без цены: их лоты
+                  # выпали бы из таблицы, и снимок разом стал бы меньше прошлого.
+                  # Оставляем прошлый снимок — он честнее неполного нового.
+                  log("СБОЙ: цены нет совсем у гемов, которые уже на сайте (%s) — "
+                      "оставлен прошлый снимок сайта, прогон не роняем"
+                      % ", ".join(LOST[0]))
+                  return
               if not deals:
                   # Публиковать нечего: сайт остаётся на прошлом снимке, а прогон
                   # остаётся зелёным — следующий диспатч через 10 минут попробует снова
@@ -749,6 +802,19 @@ jobs:
               out = pathlib.Path("public")
               out.mkdir(exist_ok=True)
               (out / "index.html").write_text(page, encoding="utf-8")
+              # Заявка каждого гема — в кеш: это запас на случай, когда страница
+              # поиска отдаст лишь часть выдачи, а priceoverview откажет. Без
+              # этого гем оставался вовсе без цены, его лоты выпадали из таблицы,
+              # и снимок разом становился меньше прошлого
+              for nm, d in g.items():
+                  if not d.get("ask"):
+                      continue
+                  c = cache.get(nm.lower())
+                  if not isinstance(c, dict):
+                      c = {}
+                  if not c.get("ask"):
+                      c["ask"] = d["ask"]
+                      cache[nm.lower()] = c
               save_cache(cache)
               print("public/index.html: %d лотов с гемом" % len(deals))
 
