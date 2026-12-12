@@ -1,0 +1,173 @@
+прогон с адреса 20.171.37.38
+  GET https://steamcommunity.com/market/search -> 200
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 0 — 732 КБ, listingid x20, strSubtotal x20, всего лотов 405
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 2/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 20 — 731 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 40 — 733 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 60 — 729 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 80 — 729 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 100 — 728 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 120 — 733 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 140 — 733 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 160 — 730 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 180 — 734 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 200 — 737 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 220 — 735 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 240 — 742 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 260 — 748 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 280 — 745 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 300 — 732 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 320 — 729 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 340 — 739 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 360 — 743 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 380 — 739 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 400 — 635 КБ, listingid x5, strSubtotal x5, разобрано 5
+  Fractal Horns of Inner Abysm: разобрано 405 лотов, с самоцветом 405
+  GET https://steamcommunity.com/market/search -> 200
+  версия: Corrupted Fractal Horns of Inner Abysm
+  GET rupted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Corrupted Fractal Horns of Inner Abysm: страница 0 — 628 КБ, listingid x20, strSubtotal x20, всего лотов 23
+  GET rupted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Corrupted Fractal Horns of Inner Abysm: страница 20 — 500 КБ, listingid x3, strSubtotal x3, разобрано 3
+  Corrupted Fractal Horns of Inner Abysm: разобрано 23 лотов, с самоцветом 23
+  версия: Exalted Fractal Horns of Inner Abysm
+  GET xalted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Exalted Fractal Horns of Inner Abysm: страница 0 — 698 КБ, listingid x20, strSubtotal x20, всего лотов 79
+  GET xalted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Exalted Fractal Horns of Inner Abysm: страница 20 — 691 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET xalted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Exalted Fractal Horns of Inner Abysm: страница 40 — 693 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET xalted%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Exalted Fractal Horns of Inner Abysm: страница 60 — 688 КБ, listingid x19, strSubtotal x19, разобрано 19
+  Exalted Fractal Horns of Inner Abysm: разобрано 79 лотов, с самоцветом 79
+  версия: Autographed Fractal Horns of Inner Abysm
+  GET raphed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Autographed Fractal Horns of Inner Abysm: страница 0 — 681 КБ, listingid x20, strSubtotal x20, всего лотов 51
+  GET raphed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET raphed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Autographed Fractal Horns of Inner Abysm: страница 20 — 673 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET raphed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Autographed Fractal Horns of Inner Abysm: страница 40 — 610 КБ, listingid x11, strSubtotal x11, разобрано 11
+  Autographed Fractal Horns of Inner Abysm: разобрано 51 лотов, с самоцветом 51
+  версия: Auspicious Fractal Horns of Inner Abysm
+  GET icious%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Auspicious Fractal Horns of Inner Abysm: страница 0 — 233 КБ, listingid x1, strSubtotal x1, всего лотов 1
+  Auspicious Fractal Horns of Inner Abysm: разобрано 1 лотов, с самоцветом 1
+  версия: Inscribed Fractal Horns of Inner Abysm
+  GET cribed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Inscribed Fractal Horns of Inner Abysm: страница 0 — 721 КБ, listingid x20, strSubtotal x20, всего лотов 87
+  GET cribed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Inscribed Fractal Horns of Inner Abysm: страница 20 — 721 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET cribed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Inscribed Fractal Horns of Inner Abysm: страница 40 — 727 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET cribed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Inscribed Fractal Horns of Inner Abysm: страница 60 — 739 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET cribed%20Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Inscribed Fractal Horns of Inner Abysm: страница 80 — 627 КБ, listingid x7, strSubtotal x7, разобрано 7
+  Inscribed Fractal Horns of Inner Abysm: разобрано 87 лотов, с самоцветом 87
+  Terrorblade: версий просканировано 6, лотов 550, с самоцветом 550
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Blue: свежих продаж нет — цена по последней зафиксированной (28.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Sea Green: свежих продаж нет — цена по последней зафиксированной (03.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Summer Warmth: продаж нет — цена по прошлой заявке 10 486 ₽
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Midas Gold: продаж нет — цена по прошлой заявке 77 791 ₽
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Explosive Burst: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Dungeon Doom: продажа 3 680 ₽ (объём 2)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Ships in the Night: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Miasmatic Grey: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Brusque Britches Beige: продажа 1 572 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Tnim S'nnam: продажа 2 300 ₽ (объём 3)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Dredge Earth: продажа 1 323 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Diretide Orange: свежих продаж нет — цена по последней зафиксированной (20.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Plague Grey: свежих продаж нет — цена по последней зафиксированной (24.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Creator's Light: свежих продаж нет — цена по последней зафиксированной (05.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Champion's Green: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Earth Green: продажа 5 059 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Gold: свежих продаж нет — цена по последней зафиксированной (30.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Crystalline Blue: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Vermillion Renewal: свежих продаж нет — цена по последней зафиксированной (09.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Rubiline: продажа 13 294 ₽ (объём 3)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 429
+  попытка 1/2 не удалась (HTTP 429), ждём 20 с
+  GET ps://steamcommunity.com/market/priceoverview/ -> 429
+  попытка 2/2 не удалась (HTTP 429) — сдаёмся
+  продажи Orange: HTTP 429 https://steamcommunity.com/market/priceoverview/?appid=570&market_hash_name=Pris
+  Orange: свежих продаж нет — цена по последней зафиксированной (23.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Unhallowed Ground: свежих продаж нет — цена по последней зафиксированной (10.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Light Green: продажа 3 590 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Plushy Shag: продажа 16 351 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Cursed Black: свежих продаж нет — цена по последней зафиксированной (08.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Deep Green: свежих продаж нет — цена по последней зафиксированной (03.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Bright Purple: свежих продаж нет — цена по последней зафиксированной (24.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Verdant Green: свежих продаж нет — цена по последней зафиксированной (22.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Blossom Red: продажа 11 121 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Champion's Purple: свежих продаж нет — цена по последней зафиксированной (28.11.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Deep Blue: свежих продаж нет — цена по последней зафиксированной (03.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Champion's Blue: продажа 6 198 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Placid Blue: продажа 8 572 ₽ (объём 1)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Bright Green: свежих продаж нет — цена по последней зафиксированной (12.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Purple: свежих продаж нет — цена по последней зафиксированной (07.12.2026)
+  GET ps://steamcommunity.com/market/priceoverview/ -> 200
+  Ember Flame: продаж нет — цена по прошлой заявке 10 940 ₽
