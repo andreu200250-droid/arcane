@@ -1,0 +1,76 @@
+прогон с адреса 172.215.210.224
+  GET https://steamcommunity.com/market/search -> 200
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 0 — 728 КБ, listingid x19, strSubtotal x19, всего лотов 441
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 20 — 728 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 40 — 728 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 60 — 731 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 80 — 728 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 100 — 727 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 120 — 726 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 140 — 731 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 160 — 731 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 180 — 734 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 200 — 732 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 220 — 737 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 240 — 736 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 260 — 737 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 280 — 751 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 300 — 737 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 320 — 734 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 340 — 734 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 360 — 744 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 380 — 741 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 400 — 740 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  Fractal Horns of Inner Abysm: страница 420 — 732 КБ, listingid x20, strSubtotal x20, разобрано 20
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 2/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 3/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 4/4
+  start=440: страница без данных (listingid) https://steamcommunity.com/market/listings/570/Fractal%20Horns%20of%20Inner%20Ab
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 1/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 2/4
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 200
+  страница без данных (listingid) — повтор 3/4
+  start=440: время скана вышло
+  страница start=440 так и не отдалась — дальше не иду
+  Fractal Horns of Inner Abysm: разобрано 439 лотов, с самоцветом 439
+  версии Fractal Horns of Inner Abysm через поиск не нашлись: время скана вышло
+  Terrorblade: версий просканировано 1, лотов 371, с самоцветом 371
+  продажи: Steam не пускает или время вышло — остальным гемам цена из кеша или предложения
+СБОЙ: скан оборвался (время скана вышло или страница не отдалась), лотов прочитано не все — оставлен прошлый снимок сайта, прогон не роняем
