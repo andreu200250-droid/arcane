@@ -1,0 +1,17 @@
+прогон с адреса 128.24.161.88
+  GET https://steamcommunity.com/market/search -> 429
+  попытка 1/2 не удалась (HTTP 429), ждём 20 с
+  GET https://steamcommunity.com/market/search -> 429
+  попытка 2/2 не удалась (HTTP 429) — сдаёмся
+  поиск гемов не отдался: HTTP 429 https://steamcommunity.com/market/search?q=prismatic&appid=570&currency=1&count= — заявки возьму из priceoverview
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 429
+  попытка 1/4 не удалась (HTTP 429), ждём 20 с
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 429
+  попытка 2/4 не удалась (HTTP 429), ждём 40 с
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 429
+  попытка 3/4 не удалась (HTTP 429), ждём 60 с
+  GET ings/570/Fractal%20Horns%20of%20Inner%20Abysm -> 429
+  Steam не пускает к страницам лотов — скан остановлен
+  попытка 4/4 не удалась (HTTP 429) — сдаёмся
+  Steam не пускает — версии не ищу
+СБОЙ: скан оборвался (Steam перестал пускать к страницам лотов), лотов прочитано не все — оставлен прошлый снимок сайта, прогон не роняем
